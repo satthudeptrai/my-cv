@@ -1,574 +1,604 @@
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV anh đẹp trai</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-      @font-face {
-        font-family: "Inter";
-        src: url("/fonts/Inter-Regular.woff2") format("woff2"),
-            url("/fonts/Inter-Regular.woff") format("woff");
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Inter";
-        src: url("/fonts/Inter-Bold.woff2") format("woff2");
-        font-weight: 700;
-        font-style: bold;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Merriweather";
-        src: url("/fonts/Merriweather-Regular.woff2") format("woff2");
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-      }
-      @font-face {
-        font-family: "Merriweather";
-        src: url("/fonts/Merriweather-Bold.woff2") format("woff2");
-        font-weight: 700;
-        font-style: normal;
-        font-display: swap;
-      }
 
-      /* ==== 3) Cấu trúc cơ bản cho in PDF ==== */
-      :root{
-        --base-font: "Inter", "Roboto", "Helvetica", "Arial", sans-serif;
-        --serif-font: "Merriweather", "Times New Roman", serif;
-        --font-size: 12pt; /* điểm mặc định cho in */
-        --line-height: 1.45;
-        --page-width: 210mm;  /* A4 portrait */
-        --page-height: 297mm;
-        --page-margin: 20mm;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV anh đẹp trai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("/fonts/Inter-Regular.woff2") format("woff2"),
+        url("/fonts/Inter-Regular.woff") format("woff");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
 
-      html, body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        font-family: var(--base-font);
-        font-size: var(--font-size);
-        line-height: var(--line-height);
-        color: #111;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        -webkit-print-color-adjust: exact;
-      }
-      body {
-        font-family: 'Montserrat', sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #525659;
-      }
-      #cv-container {
-        width: 850px;
-        margin: 0 auto;
-        padding: 30px 40px;
-        border-radius: 18px;
-        background: #fff;
-        box-shadow: 0 8px 32px 0 rgba(76, 51, 255, 0.15);
-      }
-      #cv-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 30px;
-      }
-      #info {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-        width: 100%;
-      }
-      #username {
-        flex: 1;
-      }
-      #name {
-        font-size: 42px;
-        font-weight: 700;
-        margin-bottom: 8px;
-        letter-spacing: 1px;
-      }
-      #role {
-        font-size: 22px;
-        font-weight: 500;
-        margin-bottom: 12px;
-      }
-      #user-info {
-        background: #2c262a;
-        color: #fff;
-        padding: 18px 24px;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(76, 51, 255, 0.08);
-        min-width: 260px;
-      }
-      .info-item {
-        display: flex;
-        margin-bottom: 7px;
-        font-size: 16px;
-      }
-      .info-item div:first-child {
-        font-weight: 600;
-        width: 110px;
-        color: #f3f3f3;
-      }
-      #cv-body {
-        margin-top: 18px;
-      }
-      .body-item {
-        border-radius: 12px;
-        border: none;
-        margin-top: 18px;
-        padding: 18px 22px;
-        box-shadow: 0 2px 8px rgba(76, 51, 255, 0.06);
-        transition: box-shadow 0.2s;
-      }
-      .body-item-title {
-        font-weight: 700;
-        font-size: 26px;
-        border-bottom: 2px solid #667eea;
-        padding-bottom: 10px;
-        margin-bottom: 10px;
-        letter-spacing: 0.5px;
-      }
-      .body-item-contain {
-        display: flex;
-        padding: 10px 0 5px 0;
-      }
-      .time {
-        font-size: 15px;
-        width: 70px;
-        font-weight: 700;
-        border-right: 2px solid #764ba2;
-        text-align: center;
-        margin-right: 18px;
-        padding-right: 12px;
-      }
-      .data {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 2px 5px;
-        font-size: 16px;
-        width: 80%;
-      }
-      .skill-item {
-        margin-bottom: 7px;
-        width: fit-content;
-        font-size: 16px;
-        padding: 5px 12px;
-        border-radius: 8px;
-        display: inline-block;
-        margin-right: 8px;
-        margin-top: 4px;
-        background: #f0f0f0;
-      }
-      .skill-item::before {
-        content: "✓ ";
-        font-weight: bold;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="cv-container">
-      <div id="cv-header">
-        <div id="info">
-          <div id="username">
-            <div id="name">Đỗ Ngọc Ánh</div>
-            <div id="role">Developer Front End</div>
+    @font-face {
+      font-family: "Inter";
+      src: url("/fonts/Inter-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: bold;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Merriweather";
+      src: url("/fonts/Merriweather-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Merriweather";
+      src: url("/fonts/Merriweather-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==== 3) Cấu trúc cơ bản cho in PDF ==== */
+    :root {
+      --base-font: "Inter", "Roboto", "Helvetica", "Arial", sans-serif;
+      --serif-font: "Merriweather", "Times New Roman", serif;
+      --font-size: 12pt;
+      /* điểm mặc định cho in */
+      --line-height: 1.45;
+      --page-width: 210mm;
+      /* A4 portrait */
+      --page-height: 297mm;
+      --page-margin: 20mm;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: var(--base-font);
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #525659;
+    }
+
+    #cv-container {
+      width: 850px;
+      margin: 0 auto;
+      padding: 30px 40px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 32px 0 rgba(76, 51, 255, 0.15);
+    }
+
+    #cv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    #info {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      width: 100%;
+    }
+
+    #username {
+      flex: 1;
+    }
+
+    #name {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    #role {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    #user-info {
+      background: #2c262a;
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(76, 51, 255, 0.08);
+      min-width: 260px;
+    }
+
+    .info-item {
+      display: flex;
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    .info-item div:first-child {
+      font-weight: 600;
+      width: 110px;
+      color: #f3f3f3;
+    }
+
+    #cv-body {
+      margin-top: 18px;
+    }
+
+    .body-item {
+      border-radius: 12px;
+      border: none;
+      margin-top: 18px;
+      padding: 18px 22px;
+      box-shadow: 0 2px 8px rgba(76, 51, 255, 0.06);
+      transition: box-shadow 0.2s;
+    }
+
+    .body-item-title {
+      font-weight: 700;
+      font-size: 26px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .body-item-contain {
+      display: flex;
+      padding: 10px 0 5px 0;
+    }
+
+    .time {
+      font-size: 15px;
+      width: 70px;
+      font-weight: 700;
+      border-right: 2px solid #764ba2;
+      text-align: center;
+      margin-right: 18px;
+      padding-right: 12px;
+    }
+
+    .data {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2px 5px;
+      font-size: 16px;
+      width: 80%;
+    }
+
+    .skill-item {
+      margin-bottom: 7px;
+      width: fit-content;
+      font-size: 16px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 4px;
+      background: #f0f0f0;
+    }
+
+    .skill-item::before {
+      content: "✓ ";
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cv-container">
+    <div id="cv-header">
+      <div id="info">
+        <div id="username">
+          <div id="name">Đỗ Ngọc Ánh</div>
+          <div id="role">Developer Front End</div>
+        </div>
+        <div id="user-info">
+          <div class="info-item">
+            <div>Birth date:</div>
+            <div>18/12/1996</div>
           </div>
-          <div id="user-info">
-            <div class="info-item">
-              <div>Birth date:</div>
-              <div>18/12/1996</div>
-            </div>
-            <div class="info-item">
-              <div>Gender:</div>
-              <div>male</div>
-            </div>
-            <div class="info-item">
-              <div>Address:</div>
-              <div>Tổ 18, Thị trấn Đông Anh, Đông Anh, Hà Nội</div>
-            </div>
-            <div class="info-item">
-              <div>Phone:</div>
-              <div>0348794017</div>
-            </div>
-            <div class="info-item">
-              <div>Gmail:</div>
-              <div>01648794017a@gmail.com</div>
+          <div class="info-item">
+            <div>Gender:</div>
+            <div>male</div>
+          </div>
+          <div class="info-item">
+            <div>Address:</div>
+            <div>Tổ 18, Thị trấn Đông Anh, Đông Anh, Hà Nội</div>
+          </div>
+          <div class="info-item">
+            <div>Phone:</div>
+            <div>0348794017</div>
+          </div>
+          <div class="info-item">
+            <div>Gmail:</div>
+            <div>01648794017a@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="cv-body">
+      <!-- Kỹ năng -->
+      <div class="body-item">
+        <div class="body-item-title">Skill highlights</div>
+        <div class="body-item-contain">
+          <div class="data">
+            <div id="skill-list">
+              <div class="skill-item">HTML, CSS, JavaScript, TypeScript, Nodejs</div>
+              <div class="skill-item">Framework: Vuejs, Reactjs</div>
+              <div class="skill-item">Version control tool: Git</div>
+              <div class="skill-item">Familiar with Agile Scrum</div>
+              <div class="skill-item">Good communication skills, teamwork skills</div>
             </div>
           </div>
         </div>
       </div>
-      <div id="cv-body">
-        <!-- Kỹ năng -->
-        <div class="body-item">
-          <div class="body-item-title">Skill highlights</div>
-          <div class="body-item-contain">
-            <div class="data">
-              <div id="skill-list">
-                <div class="skill-item">HTML, CSS, JavaScript, TypeScript, Nodejs</div>
-                <div class="skill-item">Framework: Vuejs, Reactjs</div>
-                <div class="skill-item">Version control tool: Git</div>
-                <div class="skill-item">Familiar with Agile Scrum</div>
-                <div class="skill-item">Good communication skills, teamwork skills</div>
-              </div>
+      <!-- Học vấn -->
+      <div class="body-item">
+        <div class="body-item-title">Education</div>
+        <div class="body-item-contain">
+          <div class="time">
+            7/2015 <br />
+            - <br />
+            7/2019
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">
+              THONG TIN LIEN LAC UNIVERSITY
+            </div>
+            <div>
+              <span style="font-weight: bold">Majors:</span> Information technology
             </div>
           </div>
         </div>
-        <!-- Học vấn -->
-        <div class="body-item">
-          <div class="body-item-title">Education</div>
-          <div class="body-item-contain">
-            <div class="time">
-              7/2015 <br />
-              - <br />
-              7/2019
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">
-                THONG TIN LIEN LAC UNIVERSITY
-              </div>
-              <div>
-                <span style="font-weight: bold">Majors:</span> Information technology
-              </div>
+      </div>
+      <!-- Kinh nghiệm làm việc -->
+      <div class="body-item">
+        <div class="body-item-title">Experience</div>
+        <div class="body-item-contain">
+          <div class="time">
+            11/2025 <br />
+            - <br />
+            Now
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">CMC Global</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
         </div>
-        <!-- Kinh nghiệm làm việc -->
-        <div class="body-item">
-          <div class="body-item-title">Experience</div>
-          <div class="body-item-contain">
-            <div class="time">
-              11/2025 <br />
-              - <br />
-              Now
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">CMC Global</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
-            </div>
+        <div class="body-item-contain">
+          <div class="time">
+            5/2025 <br />
+            - <br />
+            11/2025
           </div>
-          <div class="body-item-contain">
-            <div class="time">
-              5/2025 <br />
-              - <br />
-              11/2025
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">DeepSync</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
-            </div>
-          </div>
-          <div class="body-item-contain">
-            <div class="time">
-              9/2024 <br />
-              - <br />
-              4/2025
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">Freelancer</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
-            </div>
-          </div>
-          <div class="body-item-contain">
-            <div class="time">
-              3/2023 <br />
-              - <br />
-              8/2024
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">Alphaway</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
-            </div>
-          </div>
-          <div class="body-item-contain">
-            <div class="time">
-              11/2021 <br />
-              - <br />
-              2/2023
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">Tinhvan Software-TSO</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
-            </div>
-          </div>
-          <div class="body-item-contain">
-            <div class="time">
-              4/2020 <br />
-              - <br />
-              9/2021
-            </div>
-            <div class="data">
-              <div style="font-weight: bold">THC</div>
-              <div>
-                <span style="font-weight: bold">Position:</span> Developer
-              </div>
+          <div class="data">
+            <div style="font-weight: bold">DeepSync</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
         </div>
-        <!-- Dự án tham gia -->
-        <div class="body-item">
-          <div class="body-item-title">Project</div>
-
-          <div class="body-item-contain">
-            <div class="time">
-              11/2025 <br />
-              - <br />
-             Now
-            </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                Network In One
-              </div>
-              <div>
-                Support data entry, management and car trading.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 29.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, ts,  Vite, Java.
-              </div>
+        <div class="body-item-contain">
+          <div class="time">
+            9/2024 <br />
+            - <br />
+            4/2025
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">Freelancer</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
-          
-          <div class="body-item-contain">
-            <div class="time">
-              5/2025 <br />
-              - <br />
-              11/2025
-            </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                CaseByCase
-              </div>
-              <div>
-                Support data entry, management and car trading.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 6.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, ts, ReactJs, Vite, Nodejs.
-              </div>
+        </div>
+        <div class="body-item-contain">
+          <div class="time">
+            3/2023 <br />
+            - <br />
+            8/2024
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">Alphaway</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
-
-          <div class="body-item-contain">
-            <div class="time">
-              9/2024 <br />
-              - <br />
-              4/2025
-            </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                Audacity
-              </div>
-              <div>
-                Support buying and selling NFT, Coins.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 12.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, ts, Vue3, element-plus, Vite, Java.
-              </div>
+        </div>
+        <div class="body-item-contain">
+          <div class="time">
+            11/2021 <br />
+            - <br />
+            2/2023
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">Tinhvan Software-TSO</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
-
-          <div class="body-item-contain">
-            <div class="time">
-              3/2023 <br />
-              - <br />
-              8/2024
-            </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                BPM(MIC)
-              </div>
-              <div>
-                Support for buying and selling insurance packages for MIC.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 12.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, ts, Vue3, element-plus, Vite, Java.
-              </div>
+        </div>
+        <div class="body-item-contain">
+          <div class="time">
+            4/2020 <br />
+            - <br />
+            9/2021
+          </div>
+          <div class="data">
+            <div style="font-weight: bold">THC</div>
+            <div>
+              <span style="font-weight: bold">Position:</span> Developer
             </div>
           </div>
+        </div>
+      </div>
+      <!-- Dự án tham gia -->
+      <div class="body-item">
+        <div class="body-item-title">Project</div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              11/2021 <br />
-              - <br />
-              2/2023
+        <div class="body-item-contain">
+          <div class="time">
+            11/2025 <br />
+            - <br />
+            Now
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              Network In One
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                ValueStreamer
-              </div>
-              <div>
-                The app is a mini CRM tool that aims to make employees’s Siemens
-                business life easier. Employs a hierarchy of views to
-                organization Siemens. The tiers of this hierarchy are as follow
-                Teams, Users, Task Board, Process Board, Deviation, KPI...
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 12.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, js, ReactJs, Java, Rechart.
-              </div>
+            <div>
+              The platform is designed to manage network devices such as routers, switches, and other related
+              infrastructure. It allows network engineers to monitor device status, manage and configure network
+              interfaces, automate network administration and operational tasks, monitor network performance, detect and
+              troubleshoot issues, and manage service requests and incident tickets related to network operations.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 29.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, ts, Vite, Java.
             </div>
           </div>
+        </div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              7/2021 <br />
-              - <br />
-              10/2021
+        <div class="body-item-contain">
+          <div class="time">
+            5/2025 <br />
+            - <br />
+            11/2025
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              CaseByCase
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">
-                DEFI FOR YOU
-              </div>
-              <div>
-                As a peer-to-peer crypto lending platform where users
-                can act as borrower or lender. User
-                on the platform can upload collateral packages or give
-                loans, including cryptocurrencies, non-fungible tokens (NFTs)
-                and physical assets valued and stored by environmental partners
-                DeFi For You's pawn world and is represented on the platform below
-                NFT format.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 20.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, js, Vuejs, Nuxtjs, Nodejs, BlockChain,
-                Java.
-              </div>
+            <div>
+              Support data entry, management and car trading.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 6.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, ts, ReactJs, Vite, Nodejs.
             </div>
           </div>
+        </div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              2/2021 <br />
-              - <br />
-              7/2021
+        <div class="body-item-contain">
+          <div class="time">
+            9/2024 <br />
+            - <br />
+            4/2025
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              Audacity
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">DOWA</div>
-              <div>
-                System administration of calculation and measurement of volume in mining
-                DOWA mines and minerals.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 6.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, css, ts, Angular9, Java.
-              </div>
+            <div>
+              Support buying and selling NFT, Coins.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 12.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, ts, Vue3, element-plus, Vite, Java.
             </div>
           </div>
+        </div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              11/2020 <br />
-              - <br />
-              2/2021
+        <div class="body-item-contain">
+          <div class="time">
+            3/2023 <br />
+            - <br />
+            8/2024
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              BPM(MIC)
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">BOTADS</div>
-              <div>
-                This is a fully automated business support project. Copper
-                unlimited sets and multi-channel connections. Accelerate Sales and Take Care
-                24/7 customer care non-stop.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 3.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, js, Vuejs, Larave.
-              </div>
+            <div>
+              Support for buying and selling insurance packages for MIC.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 12.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, ts, Vue3, element-plus, Vite, Java.
             </div>
           </div>
+        </div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              8/2020 <br />
-              - <br />
-              11/2020
+        <div class="body-item-contain">
+          <div class="time">
+            11/2021 <br />
+            - <br />
+            2/2023
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              ValueStreamer
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">VNTA</div>
-              <div>
-                This is a project of the Department of Telecommunications-Ministry of Information and Communications.
-                This Technology project allows the telecommunications department to manage projects
-                local telecommunications, functions such as: Statistical management
-                telecommunications projects, statistical management of telecommunications usage
-                communication of the provinces.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 12.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, ts, Vuejs, Hightchart, Handsontable, Java.
-              </div>
+            <div>
+              The app is a mini CRM tool that aims to make employees’s Siemens
+              business life easier. Employs a hierarchy of views to
+              organization Siemens. The tiers of this hierarchy are as follow
+              Teams, Users, Task Board, Process Board, Deviation, KPI...
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 12.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, js, ReactJs, Java, Rechart.
             </div>
           </div>
+        </div>
 
-          <div class="body-item-contain">
-            <div class="time">
-              4/2020 <br />
-              - <br />
-              8/2020
+        <div class="body-item-contain">
+          <div class="time">
+            7/2021 <br />
+            - <br />
+            10/2021
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">
+              DEFI FOR YOU
             </div>
-            <div class="data">
-              <div style="font-weight: bold; margin-bottom: 8px">BHOME</div>
-              <div>
-                This is a project on producing glass and aluminum frame doors. There are many functions
-                Complexity related to detailed calculation of materials, scissors
-                drop, inventory.
-              </div>
-              <br>
-              <div style="margin-top: 3px">Team size: 6.</div>
-              <div style="margin-top: 3px">Position: Frontend.</div>
-              <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
-              <div style="margin-top: 3px">
-                Technology: HTML, Scss, js, Vuejs, Larave.
-              </div>
+            <div>
+              As a peer-to-peer crypto lending platform where users
+              can act as borrower or lender. User
+              on the platform can upload collateral packages or give
+              loans, including cryptocurrencies, non-fungible tokens (NFTs)
+              and physical assets valued and stored by environmental partners
+              DeFi For You's pawn world and is represented on the platform below
+              NFT format.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 20.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, js, Vuejs, Nuxtjs, Nodejs, BlockChain,
+              Java.
+            </div>
+          </div>
+        </div>
+
+        <div class="body-item-contain">
+          <div class="time">
+            2/2021 <br />
+            - <br />
+            7/2021
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">DOWA</div>
+            <div>
+              System administration of calculation and measurement of volume in mining
+              DOWA mines and minerals.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 6.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, css, ts, Angular9, Java.
+            </div>
+          </div>
+        </div>
+
+        <div class="body-item-contain">
+          <div class="time">
+            11/2020 <br />
+            - <br />
+            2/2021
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">BOTADS</div>
+            <div>
+              This is a fully automated business support project. Copper
+              unlimited sets and multi-channel connections. Accelerate Sales and Take Care
+              24/7 customer care non-stop.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 3.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, js, Vuejs, Larave.
+            </div>
+          </div>
+        </div>
+
+        <div class="body-item-contain">
+          <div class="time">
+            8/2020 <br />
+            - <br />
+            11/2020
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">VNTA</div>
+            <div>
+              This is a project of the Department of Telecommunications-Ministry of Information and Communications.
+              This Technology project allows the telecommunications department to manage projects
+              local telecommunications, functions such as: Statistical management
+              telecommunications projects, statistical management of telecommunications usage
+              communication of the provinces.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 12.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, ts, Vuejs, Hightchart, Handsontable, Java.
+            </div>
+          </div>
+        </div>
+
+        <div class="body-item-contain">
+          <div class="time">
+            4/2020 <br />
+            - <br />
+            8/2020
+          </div>
+          <div class="data">
+            <div style="font-weight: bold; margin-bottom: 8px">BHOME</div>
+            <div>
+              This is a project on producing glass and aluminum frame doors. There are many functions
+              Complexity related to detailed calculation of materials, scissors
+              drop, inventory.
+            </div>
+            <br>
+            <div style="margin-top: 3px">Team size: 6.</div>
+            <div style="margin-top: 3px">Position: Frontend.</div>
+            <div style="margin-top: 3px">My responsibilities: Development, Bug Fixing.</div>
+            <div style="margin-top: 3px">
+              Technology: HTML, Scss, js, Vuejs, Larave.
             </div>
           </div>
         </div>
       </div>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>
